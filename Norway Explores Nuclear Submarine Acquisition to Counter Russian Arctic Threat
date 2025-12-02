@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nordic Defense Journal – Arctic Security & Maritime Strategy</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-border: rgba(94, 82, 64, 0.15);
+
+            --font-family-base: 'Georgia', serif;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 20px;
+            --font-size-2xl: 24px;
+            --font-size-3xl: 32px;
+            --font-weight-normal: 400;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-24: 24px;
+            --space-32: 32px;
+
+            --radius-base: 8px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: rgba(31, 33, 33, 1);
+                --color-surface: rgba(38, 40, 40, 1);
+                --color-text: rgba(245, 245, 245, 1);
+                --color-text-secondary: rgba(167, 169, 169, 0.8);
+                --color-primary: rgba(50, 184, 198, 1);
+                --color-border: rgba(167, 169, 169, 0.2);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-base);
+            line-height: 1.6;
+            color: var(--color-text);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        .header {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--space-16) 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-16);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            text-decoration: none;
+            margin: 0;
+        }
+
+        .tagline {
+            font-size: var(--font-size-base);
+            color: var(--color-text-secondary);
+            font-weight: var(--font-weight-normal);
+            font-style: italic;
+            margin: 0;
+            margin-top: var(--space-4);
+        }
+
+        .header-meta {
+            text-align: right;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        .publish-date {
+            font-weight: var(--font-weight-semibold);
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--color-background);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--space-12) 0;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-16);
+            display: flex;
+            gap: var(--space-24);
+        }
+
+        .nav a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-16);
+        }
+
+        /* Hero/Featured Article */
+        .hero {
+            padding: var(--space-32) 0;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-32);
+            align-items: start;
+        }
+
+        .hero-article {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-16);
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: var(--color-primary);
+            color: white;
+            padding: var(--space-4) var(--space-12);
+            border-radius: var(--radius-base);
+            font-size: 12px;
+            font-weight: var(--font-weight-bold);
+            width: fit-content;
+            margin: 0;
+        }
+
+        .hero h1 {
+            font-size: var(--font-size-3xl);
+            margin: 0;
+            line-height: 1.2;
+            color: var(--color-text);
+        }
+
+        .hero-excerpt {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: var(--space-24);
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-24);
+        }
+
+        .sidebar-box {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar-box h3 {
+            margin: 0 0 var(--space-12) 0;
+            font-size: var(--font-size-xl);
+            color: var(--color-text);
+        }
+
+        .sidebar-item {
+            padding: var(--space-12) 0;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 14px;
+        }
+
+        .sidebar-item:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-item a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .sidebar-item a:hover {
+            color: var(--color-primary-hover);
+        }
+
+        /* Article Grid */
+        .articles-section {
+            padding: var(--space-32) 0;
+        }
+
+        .section-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            margin: 0 0 var(--space-24) 0;
+            color: var(--color-text);
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: var(--space-12);
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-24);
+        }
+
+        .article-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            overflow: hidden;
+            transition: box-shadow 0.3s, transform 0.2s;
+            cursor: pointer;
+        }
+
+        .article-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .article-card-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-weight-bold);
+            text-align: center;
+            padding: var(--space-16);
+            font-size: 14px;
+        }
+
+        .article-card-body {
+            padding: var(--space-16);
+        }
+
+        .article-card-category {
+            display: inline-block;
+            background: rgba(33, 128, 141, 0.1);
+            color: var(--color-primary);
+            padding: var(--space-4) var(--space-8);
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-8);
+        }
+
+        .article-card h3 {
+            margin: 0 0 var(--space-8) 0;
+            font-size: var(--font-size-lg);
+            color: var(--color-text);
+        }
+
+        .article-card p {
+            margin: 0 0 var(--space-12) 0;
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+        }
+
+        .article-card-meta {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-32) 0;
+            margin-top: var(--space-32);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-32);
+            margin-bottom: var(--space-32);
+        }
+
+        .footer-column h4 {
+            margin: 0 0 var(--space-12) 0;
+            font-size: var(--font-size-lg);
+            color: var(--color-text);
+        }
+
+        .footer-column ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .footer-column li {
+            margin-bottom: var(--space-8);
+        }
+
+        .footer-column a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: var(--color-primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--color-border);
+            padding-top: var(--space-16);
+            text-align: center;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: var(--space-24);
+            }
+
+            .hero h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: var(--space-24);
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div>
+                <h1 class="logo">NDJ</h1>
+                <p class="tagline">Nordic Defence Journal</p>
+            </div>
+            <div class="header-meta">
+                <div class="publish-date">25 Nov 25</div>
+                <div>Arctic Security Edition</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+        <div class="nav-content">
+            <a href="#home">Home</a>
+            <a href="#arctic">Arctic Security</a>
+            <a href="#submarines">Submarines</a>
+            <a href="#nato">NATO</a>
+            <a href="#analysis">Analysis</a>
+            <a href="#about">About</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <article class="hero-article">
+                    <p class="hero-label">BREAKING</p>
+                    <h1>Norway Explores Nuclear Submarine Acquisition to Counter Russian Arctic Threat</h1>
+                    <p class="hero-excerpt">
+                        Oslo defence officials are reportedly studying options to procure or lease a nuclear-powered submarine from a NATO ally as Russia's modernized Northern Fleet intensifies Arctic operations.
+                    </p>
+                    <div class="article-meta">
+                        <span>By Defence Staff</span>
+                        <span>25 Nov 25</span>
+                        <span>8 min read</span>
+                    </div>
+                </article>
+                <div class="sidebar">
+                    <div class="sidebar-box">
+                        <h3>Key Points</h3>
+                        <div class="sidebar-item">Norway exploring SSN procurement or lease from US/UK</div>
+                        <div class="sidebar-item">Norwegian navy currently operates only diesel-electric submarines</div>
+                        <div class="sidebar-item">Russia's Northern Fleet modernization driving strategic shift</div>
+                        <div class="sidebar-item">Arctic undersea capabilities critical to NATO defense</div>
+                        <div class="sidebar-item">Type-212CD conventional subs ordered from Germany remain priority</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Article Full Text -->
+        <div class="articles-section">
+            <article style="padding: var(--space-32) 0; border-bottom: 1px solid var(--color-border); margin-bottom: var(--space-32);">
+                <h2 style="font-size: var(--font-size-2xl); margin-bottom: var(--space-24);">Full Story</h2>
+                
+                <p>
+                    <strong>OSLO</strong> – In a significant strategic shift, Norwegian Defence Ministry officials are reportedly exploring the acquisition or lease of a nuclear-powered submarine (SSN) from a NATO ally—likely the United States or United Kingdom—to bolster undersea capabilities in the High North.
+                </p>
+
+                <p>
+                    The move, indicated through recent government leaks and high-level discussions, reflects Oslo's growing concern over Russia's expanding Northern Fleet and increased submarine activity in the Barents Sea and Norwegian Sea. An SSN's superior endurance, unlimited underwater range, and high speed under Arctic ice represent a strategic leap from Norway's current inventory of conventional diesel-electric boats.
+                </p>
+
+                <h3 style="font-size: var(--font-size-xl); margin-top: var(--space-24); margin-bottom: var(--space-12);">Strategic Rationale</h3>
+
+                <p>
+                    Norway's interest in nuclear propulsion stems from several operational advantages. SSNs can remain submerged indefinitely, provided air and food supplies permit, enabling persistent patrol operations beneath polar ice. Their speed advantage—typically 20+ knots versus 12-14 knots for diesel-electric boats—allows rapid intercept of Russian submarines transiting from Murmansk. These capabilities align with NATO's broader Arctic strategy and Norway's role as guardian of critical maritime chokepoints including the Greenland-Iceland-Norway (GIN) Gap.
+                </p>
+
+                <p>
+                    "The Arctic environment presents unique operational challenges that conventional submarines struggle to meet efficiently," notes a senior defence analyst. "An SSN capability would represent a qualitative shift in Norwegian maritime deterrence."
+                </p>
+
+                <h3 style="font-size: var(--font-size-xl); margin-top: var(--space-24); margin-bottom: var(--space-12);">Significant Obstacles</h3>
+
+                <p>
+                    Any Norwegian nuclear submarine programme faces formidable obstacles:
+                </p>
+
+                <ul style="margin: var(--space-16) 0; padding-left: var(--space-32); color: var(--color-text-secondary);">
+                    <li style="margin-bottom: var(--space-8);"><strong>Nuclear Infrastructure Absent:</strong> Norway lacks reactor facilities, fuel handling capabilities, and nuclear regulatory frameworks for naval propulsion. Building this infrastructure would require years and substantial investment.</li>
+                    <li style="margin-bottom: var(--space-8);"><strong>Training Pipeline Gap:</strong> Recruiting and training nuclear reactor operators and naval nuclear specialists represents a multi-year undertaking.</li>
+                    <li style="margin-bottom: var(--space-8);"><strong>Environmental Concerns:</strong> Norway's environmental constituency may resist nuclear propulsion despite maritime industries' growing support for nuclear energy solutions.</li>
+                    <li style="margin-bottom: var(--space-8);"><strong>Treaty Implications:</strong> The Svalbard Treaty limits military activity near the archipelago; nuclear-armed vessels are prohibited. SSNs carrying no nuclear weapons would require careful diplomatic positioning.</li>
+                    <li style="margin-bottom: var(--space-8);"><strong>Allied Coordination:</strong> The US and UK currently operate limited SSN availability. Lease arrangements would require long-term commitment and potentially reduce allied capabilities elsewhere.</li>
+                </ul>
+
+                <h3 style="font-size: var(--font-size-xl); margin-top: var(--space-24); margin-bottom: var(--space-12);">Near-term Focus: Type-212CD</h3>
+
+                <p>
+                    While SSN exploration continues at strategic levels, Norway's immediate submarine modernization proceeds through the German-Norwegian Type-212CD common design programme. The Norwegian Navy has ordered four conventional submarines, with parliamentary approval for two additional vessels. The first 212CD is scheduled for delivery in 2029, delivering substantial capability improvements over the aging Ula-class.
+                </p>
+
+                <p>
+                    The Type-212CD, optimized for Arctic operations and featuring air-independent propulsion (AIP), advanced stealth characteristics, and enhanced sensor arrays, represents Norway's primary undersea strategy for the coming decade.
+                </p>
+
+                <h3 style="font-size: var(--font-size-xl); margin-top: var(--space-24); margin-bottom: var(--space-12);">Broader Arctic Dynamics</h3>
+
+                <p>
+                    Norway's submarine considerations occur within a broader strategic rearmament across the Nordic region. The Norwegian Defence Ministry has simultaneously approved a £10 billion ($13.5 billion) acquisition of Type 26 anti-submarine warfare frigates from the UK, demonstrating Oslo's commitment to maintaining maritime superiority. These warships, equipped with advanced sensors and combat systems, complement any future submarine capability.
+                </p>
+
+                <p>
+                    Russia's parallel modernization of its Arctic infrastructure, including base upgrades and fleet renewals, has accelerated NATO's response. Finland and Sweden's recent NATO accession further restructured Arctic security architecture, with implications for undersea warfare doctrines and force positioning.
+                </p>
+
+                <h3 style="font-size: var(--font-size-xl); margin-top: var(--space-24); margin-bottom: var(--space-12);">Decision Timeline</h3>
+
+                <p>
+                    Defence Ministry sources suggest that SSN feasibility studies may conclude within 18-24 months, though any formal procurement decision remains distant. Parliamentary approval would be required for acquisition of any nuclear-powered vessel, ensuring public and political debate precedes implementation.
+                </p>
+
+                <p>
+                    For now, Norway's strategy emphasizes the Type-212CD conventional programme while quietly advancing options analysis for nuclear propulsion—a measured approach reflecting the complexity of Arctic deterrence in an era of renewed great power competition.
+                </p>
+            </article>
+        </div>
+
+        <!-- Related Articles Section -->
+        <div class="articles-section">
+            <h2 class="section-title">Related Coverage</h2>
+            
+            <div class="articles-grid">
+                <article class="article-card">
+                    <div class="article-card-header">Submarine Doctrine & Arctic Warfare</div>
+                    <div class="article-card-body">
+                        <span class="article-card-category">ANALYSIS</span>
+                        <h3>Russia's Northern Fleet: Modernization and Strategic Intent</h3>
+                        <p>
+                            Examining Moscow's investment in advanced SSNs and SSBNs, including Yasen and Borei-class vessels, and implications for NATO Arctic operations.
+                        </p>
+                        <div class="article-card-meta">November 28, 2025 · 6 min read</div>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-card-header">NATO Arctic Presence</div>
+                    <div class="article-card-body">
+                        <span class="article-card-category">STRATEGY</span>
+                        <h3>Type 26 Frigates: The Shape of NATO's Arctic ASW Future</h3>
+                        <p>
+                            The Norwegian frigate acquisition signals NATO's commitment to sustained undersea surveillance and protection of critical maritime infrastructure in the High North.
+                        </p>
+                        <div class="article-card-meta">September 3, 2025 · 7 min read</div>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-card-header">German-Norwegian Cooperation</div>
+                    <div class="article-card-body">
+                        <span class="article-card-category">TECHNOLOGY</span>
+                        <h3>Type-212CD Programme: Europe's Next-Gen Conventional SSK</h3>
+                        <p>
+                            Deep dive into the advanced air-independent propulsion, stealth architecture, and tactical capabilities of the German-Norwegian submarine programme.
+                        </p>
+                        <div class="article-card-meta">October 15, 2025 · 9 min read</div>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-card-header">Allied Coordination</div>
+                    <div class="article-card-body">
+                        <span class="article-card-category">POLICY</span>
+                        <h3>Nordic NATO: Finland, Sweden, and Arctic Deterrence</h3>
+                        <p>
+                            How Finland and Sweden's accession reshapes Arctic security architecture and enables coordinated undersea defence strategies alongside Norway.
+                        </p>
+                        <div class="article-card-meta">August 26, 2025 · 5 min read</div>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-card-header">Infrastructure & Readiness</div>
+                    <div class="article-card-body">
+                        <span class="article-card-category">DEFENSE</span>
+                        <h3>Haakonsvern Naval Base: Arctic Operations Hub</h3>
+                        <p>
+                            Norway's primary naval facility and its expansion to support Type-212CD maintenance, Type 26 frigate operations, and broader Arctic maritime strategy.
+                        </p>
+                        <div class="article-card-meta">July 12, 2025 · 4 min read</div>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-card-header">Intelligence & Surveillance</div>
+                    <div class="article-card-body">
+                        <span class="article-card-category">TECHNOLOGY</span>
+                        <h3>Norway's Space-Based Arctic Surveillance: Satellite Reconnaissance in the High North</h3>
+                        <p>
+                            Emerging satellite systems enhancing real-time detection of Russian submarine activity and surface vessel operations in Barents Sea approaches.
+                        </p>
+                        <div class="article-card-meta">June 19, 2025 · 6 min read</div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Information Section -->
+        <div class="articles-section">
+            <h2 class="section-title">About Nordic Defence Journal</h2>
+            <p style="font-size: var(--font-size-lg); line-height: 1.8; max-width: 800px; margin: 0 0 var(--space-24) 0;">
+                Nordic Defence Journal is a leading publication covering maritime strategy, Arctic security, and defence policy across Northern Europe. Our editorial team comprises former military officers, defence analysts, and strategic researchers focused on NATO operations, emerging technologies, and geopolitical developments affecting Scandinavian and Baltic security.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Arctic Security</a></li>
+                        <li><a href="#">Submarines</a></li>
+                        <li><a href="#">NATO & Defence</a></li>
+                        <li><a href="#">Analysis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Sections</h4>
+                    <ul>
+                        <li><a href="#">Strategic Analysis</a></li>
+                        <li><a href="#">Technology & Procurement</a></li>
+                        <li><a href="#">Regional Security</a></li>
+                        <li><a href="#">Intelligence Reports</a></li>
+                        <li><a href="#">Opinion & Commentary</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Editorial Standards</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Advertise</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nordic Defence Journal. All rights reserved. | Independent defence publication serving NATO and Arctic security professionals.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
